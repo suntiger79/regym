@@ -1,0 +1,15 @@
+{
+  "name": "ReGym — дневник тренировок",
+  "short_name": "ReGym",
+  "description": "Дневник тренировок: подходы, зоны боли, гибкий планировщик и статистика. Работает офлайн.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0F14",
+  "theme_color": "#0B0F14",
+  "lang": "ru",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
