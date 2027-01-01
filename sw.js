@@ -1,4 +1,4 @@
-var CACHE = "regym-v1";
+var CACHE = "regym-v2";
 var SHELL = ["./", "index.html", "manifest.webmanifest", "icon.svg"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL) }).then(function () { return self.skipWaiting() }));
@@ -13,7 +13,7 @@ self.addEventListener("fetch", function (e) {
   if (req.method !== "GET" || req.url.indexOf(self.location.origin) !== 0) return;
   if (req.mode === "navigate") {
     e.respondWith(
-      fetch(req).then(function (res) {
+      fetch(req.url, { cache: "no-store" }).then(function (res) {
         var cp = res.clone();
         caches.open(CACHE).then(function (c) { c.put("./", cp) });
         return res;
