@@ -1,4 +1,4 @@
-var CACHE = "regym-v3";
+var CACHE = "regym-v6";
 var SHELL = ["./", "index.html", "manifest.webmanifest", "icon.svg"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL) }).then(function () { return self.skipWaiting() }));
